@@ -20,3 +20,8 @@ it("accepts only known media actions", () => {
   expect(GuestMessage.safeParse({ type: "media", action: "seek", value: 12 }).success).toBe(true);
   expect(GuestMessage.safeParse({ type: "media", action: "eject" }).success).toBe(false);
 });
+
+it("rejects a non-finite seek target", () => {
+  const seek = { type: "media", action: "seek", value: Number.POSITIVE_INFINITY };
+  expect(GuestMessage.safeParse(seek).success).toBe(false);
+});
