@@ -105,7 +105,10 @@ const http = createServer((req, res) => {
       ? "public, max-age=31536000, immutable"
       : "no-cache",
   });
-  createReadStream(file).pipe(res);
+  // Without a handler, a file removed mid-request would crash the process and end every room.
+  createReadStream(file)
+    .on("error", () => res.destroy())
+    .pipe(res);
 });
 
 const wss = new WebSocketServer({
