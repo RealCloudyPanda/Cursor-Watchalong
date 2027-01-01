@@ -61,7 +61,9 @@ const http = createServer((req, res) => {
     return;
   }
   if (url.pathname === "/healthz") {
-    res.writeHead(200, { "content-type": "text/plain" }).end(`ok rooms=${registry.roomCount}`);
+    res
+      .writeHead(200, { "content-type": "text/plain", "cache-control": "no-store" })
+      .end(`ok rooms=${registry.roomCount}`);
     return;
   }
 
