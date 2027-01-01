@@ -48,6 +48,8 @@ const MIME: Record<string, string> = {
   ".gif": "image/gif",
   ".ico": "image/x-icon",
   ".json": "application/json",
+  ".txt": "text/plain; charset=utf-8",
+  ".mp4": "video/mp4",
   ".woff2": "font/woff2",
 };
 
