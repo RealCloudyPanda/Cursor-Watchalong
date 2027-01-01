@@ -96,3 +96,8 @@ describe("edges", () => {
     expect(normalizeInRect({ x: 110, y: 70 }, rect)).toEqual({ x: 1, y: 1 });
   });
 });
+
+it("returns null for non-finite points, even when clamping", () => {
+  const rect = { left: 0, top: 0, width: 10, height: 10 };
+  expect(normalizeInRect({ x: Number.NaN, y: 1 }, rect, { clamp: true })).toBeNull();
+});
