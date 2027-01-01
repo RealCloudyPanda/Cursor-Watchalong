@@ -101,3 +101,9 @@ it("returns null for non-finite points, even when clamping", () => {
   const rect = { left: 0, top: 0, width: 10, height: 10 };
   expect(normalizeInRect({ x: Number.NaN, y: 1 }, rect, { clamp: true })).toBeNull();
 });
+
+it("round-trips a point through normalize and denormalize", () => {
+  const viewport = { width: 1280, height: 720 };
+  const unit = normalizeInRect({ x: 320, y: 540 }, { left: 0, top: 0, ...viewport });
+  expect(unit && denormalize(unit, viewport)).toEqual({ x: 320, y: 540 });
+});
