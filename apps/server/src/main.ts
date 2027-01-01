@@ -80,7 +80,9 @@ const http = createServer((req, res) => {
     requested.startsWith(WEB_DIST + sep) && existsSync(requested) && statSync(requested).isFile();
   // Missing static assets get a real 404; unknown pages get the app's 404 screen with status 404.
   if (!isFile && extname(pathname)) {
-    res.writeHead(404, { "content-type": "text/plain" }).end("Not found");
+    res
+      .writeHead(404, { "content-type": "text/plain", "x-content-type-options": "nosniff" })
+      .end("Not found");
     return;
   }
   const appRoute = /^\/(r\/[A-Za-z0-9_-]{10,32}\/?|privacy\/?|extension\/?)?$/.test(pathname);
