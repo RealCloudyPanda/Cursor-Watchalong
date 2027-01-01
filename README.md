@@ -344,6 +344,11 @@ permission justifications and assets are in [`docs/store-listing.md`](docs/store
   so rooms are capped at 4 guests.
 - **One server instance.** Rooms live in memory, so a redeploy ends active sessions.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run, and [SECURITY.md](SECURITY.md) to
+report a vulnerability.
+
 ## License
 
 [MIT](LICENSE) © Cursor Watchalong contributors
