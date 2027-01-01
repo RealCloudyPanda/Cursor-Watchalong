@@ -18,3 +18,7 @@ it("warns on Paramount+", () => {
 it("warns on Peacock", () => {
   expect(isLikelyDrmHost("www.peacocktv.com")).toBe(true);
 });
+
+it("warns on Crunchyroll", () => {
+  expect(isLikelyDrmHost("www.crunchyroll.com")).toBe(true);
+});
