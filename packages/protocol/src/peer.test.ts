@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GuestMessage, Participant } from "./peer";
+import { GuestMessage, MediaState, Participant } from "./peer";
 
 describe("GuestMessage", () => {
   it("bounds wheel deltas", () => {
@@ -30,4 +30,18 @@ it("accepts only six-digit hex participant colors", () => {
   const sam = { id: "abcdef", name: "Sam", color: "#ff4d6d", role: "guest", canControl: false };
   expect(Participant.safeParse(sam).success).toBe(true);
   expect(Participant.safeParse({ ...sam, color: "red;background:url(x)" }).success).toBe(false);
+});
+
+it("rejects negative time and out-of-range playback rates", () => {
+  const state = {
+    hasVideo: true,
+    paused: false,
+    muted: false,
+    currentTime: 1,
+    duration: 10,
+    playbackRate: 1,
+  };
+  expect(MediaState.safeParse(state).success).toBe(true);
+  expect(MediaState.safeParse({ ...state, currentTime: -1 }).success).toBe(false);
+  expect(MediaState.safeParse({ ...state, playbackRate: 17 }).success).toBe(false);
 });
