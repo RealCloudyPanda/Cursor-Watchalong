@@ -22,3 +22,7 @@ it("warns on Peacock", () => {
 it("warns on Crunchyroll", () => {
   expect(isLikelyDrmHost("www.crunchyroll.com")).toBe(true);
 });
+
+it("accepts a fully qualified host name", () => {
+  expect(isLikelyDrmHost("netflix.com.")).toBe(true);
+});

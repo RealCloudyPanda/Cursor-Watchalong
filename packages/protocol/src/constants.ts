@@ -30,7 +30,7 @@ export const DRM_DOMAINS = [
 ] as const;
 
 export function isLikelyDrmHost(hostname: string): boolean {
-  const host = hostname.toLowerCase();
+  const host = hostname.toLowerCase().replace(/\.$/, "");
   return DRM_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
 }
 
