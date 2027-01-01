@@ -15,3 +15,8 @@ it("requires a short, non-empty stroke id", () => {
   expect(end("").success).toBe(false);
   expect(end("s".repeat(33)).success).toBe(false);
 });
+
+it("accepts only known media actions", () => {
+  expect(GuestMessage.safeParse({ type: "media", action: "seek", value: 12 }).success).toBe(true);
+  expect(GuestMessage.safeParse({ type: "media", action: "eject" }).success).toBe(false);
+});
