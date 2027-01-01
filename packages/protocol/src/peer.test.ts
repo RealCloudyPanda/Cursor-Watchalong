@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GuestMessage } from "./peer";
+import { GuestMessage, Participant } from "./peer";
 
 describe("GuestMessage", () => {
   it("bounds wheel deltas", () => {
@@ -24,4 +24,10 @@ it("accepts only known media actions", () => {
 it("rejects a non-finite seek target", () => {
   const seek = { type: "media", action: "seek", value: Number.POSITIVE_INFINITY };
   expect(GuestMessage.safeParse(seek).success).toBe(false);
+});
+
+it("accepts only six-digit hex participant colors", () => {
+  const sam = { id: "abcdef", name: "Sam", color: "#ff4d6d", role: "guest", canControl: false };
+  expect(Participant.safeParse(sam).success).toBe(true);
+  expect(Participant.safeParse({ ...sam, color: "red;background:url(x)" }).success).toBe(false);
 });
