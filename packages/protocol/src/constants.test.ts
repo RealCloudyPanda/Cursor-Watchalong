@@ -10,3 +10,7 @@ describe("isLikelyDrmHost", () => {
 it("warns on HBO Max", () => {
   expect(isLikelyDrmHost("www.hbomax.com")).toBe(true);
 });
+
+it("warns on Paramount+", () => {
+  expect(isLikelyDrmHost("www.paramountplus.com")).toBe(true);
+});
