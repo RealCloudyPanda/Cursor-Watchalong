@@ -8,3 +8,10 @@ describe("GuestMessage", () => {
     expect(GuestMessage.safeParse({ ...wheel, dy: 5_001 }).success).toBe(false);
   });
 });
+
+it("requires a short, non-empty stroke id", () => {
+  const end = (strokeId: string) => GuestMessage.safeParse({ type: "stroke-end", strokeId });
+  expect(end("s1").success).toBe(true);
+  expect(end("").success).toBe(false);
+  expect(end("s".repeat(33)).success).toBe(false);
+});
