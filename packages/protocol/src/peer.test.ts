@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GuestMessage, MediaState, Participant } from "./peer";
+import { GuestMessage, HostMessage, MediaState, Participant } from "./peer";
 
 describe("GuestMessage", () => {
   it("bounds wheel deltas", () => {
@@ -44,4 +44,11 @@ it("rejects negative time and out-of-range playback rates", () => {
   expect(MediaState.safeParse(state).success).toBe(true);
   expect(MediaState.safeParse({ ...state, currentTime: -1 }).success).toBe(false);
   expect(MediaState.safeParse({ ...state, playbackRate: 17 }).success).toBe(false);
+});
+
+it("rejects a tab viewport without an area", () => {
+  const info = (width: number) =>
+    HostMessage.safeParse({ type: "tab-info", viewport: { width, height: 720 } });
+  expect(info(1280).success).toBe(true);
+  expect(info(0).success).toBe(false);
 });
