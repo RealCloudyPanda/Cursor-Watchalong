@@ -87,3 +87,23 @@ describe("degenerate rects", () => {
     ).toBeNull();
   });
 });
+
+describe("edges", () => {
+  const rect = { left: 10, top: 20, width: 100, height: 50 };
+
+  it("keeps points exactly on the border", () => {
+    expect(normalizeInRect({ x: 10, y: 20 }, rect)).toEqual({ x: 0, y: 0 });
+    expect(normalizeInRect({ x: 110, y: 70 }, rect)).toEqual({ x: 1, y: 1 });
+  });
+});
+
+it("returns null for non-finite points, even when clamping", () => {
+  const rect = { left: 0, top: 0, width: 10, height: 10 };
+  expect(normalizeInRect({ x: Number.NaN, y: 1 }, rect, { clamp: true })).toBeNull();
+});
+
+it("round-trips a point through normalize and denormalize", () => {
+  const viewport = { width: 1280, height: 720 };
+  const unit = normalizeInRect({ x: 320, y: 540 }, { left: 0, top: 0, ...viewport });
+  expect(unit && denormalize(unit, viewport)).toEqual({ x: 320, y: 540 });
+});

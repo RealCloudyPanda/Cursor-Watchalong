@@ -13,7 +13,7 @@ Screen sharing where guests interact with the page instead of only watching it.<
   <img alt="Chrome MV3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285f4?logo=googlechrome&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white" />
   <img alt="WebRTC" src="https://img.shields.io/badge/WebRTC-peer--to--peer-333?logo=webrtc&logoColor=white" />
-  <img alt="Tests" src="https://img.shields.io/badge/tests-68%20unit%20%C2%B7%2028%20browser-22c55e" />
+  <img alt="Tests" src="https://img.shields.io/badge/tests-92%20unit%20%C2%B7%2028%20browser-22c55e" />
 </p>
 
 <p>
@@ -277,7 +277,7 @@ Or build it and load `apps/extension/.output/chrome-mv3` with **Load unpacked** 
 
 ## Testing
 
-- **68 unit tests** cover the protocol and its limits, the room server (admission, PIN, kicks,
+- **92 unit tests** cover the protocol and its limits, the room server (admission, PIN, kicks,
   rejoin windows, room caps, reconnect snapshots), TURN credentials, rate limiting, shortcuts and
   video selection.
 - **28 browser tests** run real WebRTC sessions between a scripted host and guest pages. They
@@ -343,6 +343,11 @@ permission justifications and assets are in [`docs/store-listing.md`](docs/store
 - **The host's upload limits room size.** Each guest gets its own stream, about 4–6 Mbps at 1080p,
   so rooms are capped at 4 guests.
 - **One server instance.** Rooms live in memory, so a redeploy ends active sessions.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run, and [SECURITY.md](SECURITY.md) to
+report a vulnerability.
 
 ## License
 

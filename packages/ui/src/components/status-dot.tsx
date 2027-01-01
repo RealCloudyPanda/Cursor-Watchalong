@@ -18,7 +18,7 @@ export function StatusDot({
   className?: string;
 }) {
   return (
-    <span className={cn("relative inline-flex size-2", className)}>
+    <span aria-hidden="true" className={cn("relative inline-flex size-2", className)}>
       {pulse && (
         <span className={cn("absolute inset-0 rounded-full animate-pulse-ring", TONES[tone])} />
       )}

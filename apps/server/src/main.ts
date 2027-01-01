@@ -43,8 +43,13 @@ const MIME: Record<string, string> = {
   ".css": "text/css",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
   ".ico": "image/x-icon",
   ".json": "application/json",
+  ".txt": "text/plain; charset=utf-8",
+  ".mp4": "video/mp4",
   ".woff2": "font/woff2",
 };
 
@@ -57,11 +62,13 @@ const http = createServer((req, res) => {
     return;
   }
   if (req.method !== "GET" && req.method !== "HEAD") {
-    res.writeHead(405).end();
+    res.writeHead(405, { allow: "GET, HEAD" }).end();
     return;
   }
   if (url.pathname === "/healthz") {
-    res.writeHead(200, { "content-type": "text/plain" }).end(`ok rooms=${registry.roomCount}`);
+    res
+      .writeHead(200, { "content-type": "text/plain", "cache-control": "no-store" })
+      .end(`ok rooms=${registry.roomCount}`);
     return;
   }
 
@@ -78,7 +85,9 @@ const http = createServer((req, res) => {
     requested.startsWith(WEB_DIST + sep) && existsSync(requested) && statSync(requested).isFile();
   // Missing static assets get a real 404; unknown pages get the app's 404 screen with status 404.
   if (!isFile && extname(pathname)) {
-    res.writeHead(404, { "content-type": "text/plain" }).end("Not found");
+    res
+      .writeHead(404, { "content-type": "text/plain", "x-content-type-options": "nosniff" })
+      .end("Not found");
     return;
   }
   const appRoute = /^\/(r\/[A-Za-z0-9_-]{10,32}\/?|privacy\/?|extension\/?)?$/.test(pathname);
@@ -96,7 +105,10 @@ const http = createServer((req, res) => {
       ? "public, max-age=31536000, immutable"
       : "no-cache",
   });
-  createReadStream(file).pipe(res);
+  // Without a handler, a file removed mid-request would crash the process and end every room.
+  createReadStream(file)
+    .on("error", () => res.destroy())
+    .pipe(res);
 });
 
 const wss = new WebSocketServer({
