@@ -19,7 +19,7 @@ export function ParticipantAvatar({
   size = "md",
   className,
 }: ParticipantAvatarProps) {
-  const initial = name.trim().charAt(0).toUpperCase() || "?";
+  const initial = (Array.from(name.trim())[0] ?? "").toUpperCase() || "?";
   return (
     <span className={cn("relative inline-flex shrink-0", className)}>
       <span
