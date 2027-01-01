@@ -14,3 +14,7 @@ it("warns on HBO Max", () => {
 it("warns on Paramount+", () => {
   expect(isLikelyDrmHost("www.paramountplus.com")).toBe(true);
 });
+
+it("warns on Peacock", () => {
+  expect(isLikelyDrmHost("www.peacocktv.com")).toBe(true);
+});

@@ -25,6 +25,7 @@ export const DRM_DOMAINS = [
   "tv.apple.com",
   "hbomax.com",
   "paramountplus.com",
+  "peacocktv.com",
 ] as const;
 
 export function isLikelyDrmHost(hostname: string): boolean {
