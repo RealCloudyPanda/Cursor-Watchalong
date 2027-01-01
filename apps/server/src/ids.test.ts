@@ -7,3 +7,7 @@ it("generates ids the protocol accepts", () => {
   expect(PeerId.safeParse(newPeerId()).success).toBe(true);
   expect(Secret.safeParse(newSecret()).success).toBe(true);
 });
+
+it("does not repeat secrets", () => {
+  expect(new Set(Array.from({ length: 200 }, newSecret)).size).toBe(200);
+});
