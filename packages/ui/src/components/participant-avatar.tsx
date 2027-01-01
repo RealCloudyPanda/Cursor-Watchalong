@@ -34,7 +34,8 @@ export function ParticipantAvatar({
       </span>
       {isHost && (
         <span className="absolute -top-1 -right-1 inline-flex size-4 items-center justify-center rounded-full bg-warning text-black ring-2 ring-background">
-          <Crown className="size-2.5" strokeWidth={3} />
+          <Crown className="size-2.5" strokeWidth={3} aria-hidden="true" />
+          <span className="sr-only">Host</span>
         </span>
       )}
     </span>
