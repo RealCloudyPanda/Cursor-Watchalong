@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLikelyDrmHost } from "./constants";
+import { isLikelyDrmHost, MAX_GUESTS, PARTICIPANT_COLORS } from "./constants";
 
 describe("isLikelyDrmHost", () => {
   it("ignores letter case", () => {
@@ -25,4 +25,8 @@ it("warns on Crunchyroll", () => {
 
 it("accepts a fully qualified host name", () => {
   expect(isLikelyDrmHost("netflix.com.")).toBe(true);
+});
+
+it("has a distinct color for the host and every guest", () => {
+  expect(new Set(PARTICIPANT_COLORS).size).toBeGreaterThanOrEqual(MAX_GUESTS + 1);
 });
