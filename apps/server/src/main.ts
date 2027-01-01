@@ -57,7 +57,7 @@ const http = createServer((req, res) => {
     return;
   }
   if (req.method !== "GET" && req.method !== "HEAD") {
-    res.writeHead(405).end();
+    res.writeHead(405, { allow: "GET, HEAD" }).end();
     return;
   }
   if (url.pathname === "/healthz") {
