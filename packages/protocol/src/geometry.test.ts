@@ -87,3 +87,12 @@ describe("degenerate rects", () => {
     ).toBeNull();
   });
 });
+
+describe("edges", () => {
+  const rect = { left: 10, top: 20, width: 100, height: 50 };
+
+  it("keeps points exactly on the border", () => {
+    expect(normalizeInRect({ x: 10, y: 20 }, rect)).toEqual({ x: 0, y: 0 });
+    expect(normalizeInRect({ x: 110, y: 70 }, rect)).toEqual({ x: 1, y: 1 });
+  });
+});
